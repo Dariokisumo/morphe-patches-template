@@ -6,6 +6,16 @@ import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.SupportedAbi
 
 object Constants {
+    val COMPATIBILITY_MATERIAL_FILES = Compatibility(
+        name = "Material Files",
+        packageName = "me.zhanghai.android.files",
+        apkFileType = ApkFileType.APK,
+        appIconColor = 0xFF1A73E8,
+        targets = listOf(
+            AppTarget(version = "1.7.5")
+        )
+    )
+
     val COMPATIBILITY_EXAMPLE = Compatibility(
         name = "XYZ app", // App name as it appears in the Android launcher.
         packageName = "com.example.app",
