@@ -1,18 +1,16 @@
-# 👋🧩 Morphe Patches template
+# Dariokisumo Android Patches
 
-Template repository for Morphe Patches.
+Custom Morphe patches for Android apps, maintained by Dariokisumo.
 
 ## ❓ About
 
-Patches for apps I like.
-
-<!-- TODO: Update this about section with a brief introduction/summary about this repo and what it offers. -->
+This repository contains independent patches for apps I use. The current project adds a **Recent** entry to the Material Files 1.7.5 navigation drawer, with a list of recently modified files.
 
 ### How to use these patches
 
-Click the button below, or manually add this repo url to Morphe Manager: https://github.com/xyz-user/xyz-patches
+Click the button below, or manually add this repo url to Morphe Manager: https://github.com/Dariokisumo/morphe-patches-template
 
-<a href="https://morphe.software/add-source?github=xyz-user/xyz-patches">
+<a href="https://morphe.software/add-source?github=Dariokisumo/morphe-patches-template">
   <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
 </a>
 
@@ -147,4 +145,4 @@ See the [Morphe documentation](https://github.com/MorpheApp/morphe-documentation
 
 ## 📜 License
 
-UserXYZ Patches are licensed under the [GNU General Public License v3.0](LICENSE)
+Dariokisumo Android Patches are licensed under the [GNU General Public License v3.0](LICENSE)
