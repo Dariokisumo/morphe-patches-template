@@ -46,7 +46,9 @@ val hideAdsPatch = patch(
         // 1. Skip banner and interstitial creation in MainActivity while keeping the rest of onCreate intact.
         MainActivityOnCreateAdFingerprint.let { match ->
             val adStart = match.instructionMatches[0].index
-            val afterAds = match.instructionMatches[2].instruction
+            val afterAds = match.method.implementation!!.instructions.elementAt(
+                match.instructionMatches[2].index,
+            )
             match.method.addInstructions(
                 adStart,
                 "goto :after_ads",
@@ -64,7 +66,9 @@ val hideAdsPatch = patch(
         // 3. Skip banner ad creation in the keyboard GIF/Emoji/Sticker panel (GifskeyController).
         GifskeyControllerInitAdFingerprint.let { match ->
             val adStart = match.instructionMatches[0].index
-            val afterAd = match.instructionMatches[3].instruction
+            val afterAd = match.method.implementation!!.instructions.elementAt(
+                match.instructionMatches[3].index,
+            )
             match.method.addInstructions(
                 adStart,
                 "goto :after_ad",
