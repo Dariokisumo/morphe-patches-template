@@ -1,6 +1,7 @@
 package app.template.patches.justkannada.ads
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.patch.booleanOption
 import app.morphe.patcher.patch.deleteResource
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
@@ -31,14 +32,14 @@ val hideAdsPatch = patch(
     name = "Hide ads",
     description = "Removes banner and interstitial ads, disables background ad loader startup, and collapses ad containers.",
     default = true,
-    category = "Ads",
 ) {
     compatibleWith(COMPATIBILITY_JUST_KANNADA)
 
     val removeAdDex by booleanOption(
-        name = "Remove bundled ad SDK DEX",
-        description = "Deletes assets/audience_network.dex to prevent dynamic ad code loading and shrink the APK.",
+        key = "removeAdDex",
         default = true,
+        title = "Remove bundled ad SDK DEX",
+        description = "Deletes assets/audience_network.dex to prevent dynamic ad code loading and shrink the APK.",
     )
 
     execute {

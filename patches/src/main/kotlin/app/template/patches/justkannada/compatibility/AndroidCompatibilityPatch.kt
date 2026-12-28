@@ -102,7 +102,6 @@ val androidCompatibilityPatch = patch(
     name = "Android 14-16 compatibility",
     description = "Adds API-guarded PendingIntent mutability flags, dynamic BroadcastReceiver export flags, and safe background service starts.",
     default = true,
-    category = "Compatibility",
 ) {
     compatibleWith(COMPATIBILITY_JUST_KANNADA)
     extendWith("extensions/extension.mpe")
