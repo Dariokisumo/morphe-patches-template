@@ -45,22 +45,22 @@ val recentFilesPatch = patch(
             }
         }
 
-        // The getter builds the drawer list. Wrap its returned list with our item and a divider.
+        // Wrap the R8-optimized navigation-list builder's returned ArrayList.
         val method = NavigationItemsFingerprint.method
         val instructions = method.implementation?.instructions?.toList()
-            ?: throw PatchException("NavigationItems getter has no implementation")
+            ?: throw PatchException("Navigation list builder has no implementation")
         val returnIndices = instructions.indices.filter { instructions[it].opcode == Opcode.RETURN_OBJECT }
         if (returnIndices.size != 1) {
-            throw PatchException("Expected one return-object in NavigationItems getter, found ${returnIndices.size}")
+            throw PatchException("Expected one return-object in navigation list builder, found ${returnIndices.size}")
         }
         val returnIndex = returnIndices.single()
         val returnRegister = (instructions[returnIndex] as? OneRegisterInstruction)?.registerA
-            ?: throw PatchException("Could not read the NavigationItems getter return register")
+            ?: throw PatchException("Could not read the navigation list builder return register")
 
         method.addInstructions(
             returnIndex,
             """
-                invoke-static/range {v${returnRegister} .. v${returnRegister}}, ${EXTENSION_CLASS}->prependRecentItem(Ljava/util/List;)Ljava/util/List;
+                invoke-static/range {v${returnRegister} .. v${returnRegister}}, ${EXTENSION_CLASS}->prependRecentItem(Ljava/util/ArrayList;)Ljava/util/ArrayList;
                 move-result-object v${returnRegister}
             """.trimIndent()
         )
