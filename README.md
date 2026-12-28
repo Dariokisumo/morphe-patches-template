@@ -17,11 +17,12 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.0.0-dev.10](https://github.com/Dariokisumo/morphe-patches-template/releases/tag/v1.0.0-dev.10)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1 patch** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.0.0-dev.11](https://github.com/Dariokisumo/morphe-patches-template/releases/tag/v1.0.0-dev.11)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**4 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
-| 1 | [**Material Files**](PATCHES.md#material-files-mezhanghaiandroidfiles) | 1 | `1.7.5` | [`me.zhanghai.android.files`](https://play.google.com/store/apps/details?id=me.zhanghai.android.files) |
+| 1 | [**Just ಕನ್ನಡ**](PATCHES.md#just-ಕನನಡ-comsriandroidjustkannada) | 3 | `6.1.4078` | [`com.sriandroid.justkannada`](https://play.google.com/store/apps/details?id=com.sriandroid.justkannada) |
+| 2 | [**Material Files**](PATCHES.md#material-files-mezhanghaiandroidfiles) | 1 | `1.7.5` | [`me.zhanghai.android.files`](https://play.google.com/store/apps/details?id=me.zhanghai.android.files) |
 <!-- PATCHES_END -->
 
 ### 🛠️ Building locally

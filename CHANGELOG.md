@@ -1,3 +1,13 @@
+## [1.0.0-dev.11](https://github.com/Dariokisumo/morphe-patches-template/compare/v1.0.0-dev.10...v1.0.0-dev.11) (2026-12-28)
+
+### ✨ New Features
+
+* add Just Kannada ad removal, telemetry blocking, and Android 14-16 compatibility patches ([221a899](https://github.com/Dariokisumo/morphe-patches-template/commit/221a899578374535e171a11224663b80e70a175f))
+
+### 🐛 Bug Fixes
+
+* import booleanOption and remove unsupported category param for patcher 2.9.0 ([1c2f677](https://github.com/Dariokisumo/morphe-patches-template/commit/1c2f677d66968815a4f2b67f9c1fe405741c870e))
+
 ## [1.0.0-dev.10](https://github.com/Dariokisumo/morphe-patches-template/compare/v1.0.0-dev.9...v1.0.0-dev.10) (2026-12-28)
 
 ### 🐛 Bug Fixes
