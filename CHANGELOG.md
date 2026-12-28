@@ -1,3 +1,9 @@
+## [1.0.0-dev.13](https://github.com/Dariokisumo/morphe-patches-template/compare/v1.0.0-dev.12...v1.0.0-dev.13) (2026-12-28)
+
+### 🐛 Bug Fixes
+
+* preserve parameter registers when allocating t0 in Android 14-16 compatibility patch ([d4fc512](https://github.com/Dariokisumo/morphe-patches-template/commit/d4fc51268ad24642fda8b98fb67c5986cf656453))
+
 ## [1.0.0-dev.12](https://github.com/Dariokisumo/morphe-patches-template/compare/v1.0.0-dev.11...v1.0.0-dev.12) (2026-12-28)
 
 ### 🐛 Bug Fixes
