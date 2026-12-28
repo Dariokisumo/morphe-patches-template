@@ -1,6 +1,7 @@
 package app.template.patches.materialfiles
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.document
@@ -10,6 +11,7 @@ import app.template.patches.shared.Constants.COMPATIBILITY_MATERIAL_FILES
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.Opcode
 import org.w3c.dom.Element
 
@@ -48,6 +50,78 @@ val recentFilesPatch = patch(
                 activity.setAttributeNS(ANDROID_NAMESPACE, "android:label", "Recent")
                 application.appendChild(activity)
             }
+        }
+
+        /*
+         * Material Files' Application.ActivityLifecycleCallbacks requires every
+         * Activity to inherit from its own AppActivity. That class is renamed by
+         * R8, so identify it by its stable AppCompatActivity superclass and the
+         * two framework override signatures that AppActivity implements.
+         */
+        val appActivityType = classDefBy { classDef ->
+            classDef.superclass == "Landroidx/appcompat/app/AppCompatActivity;" &&
+                classDef.methods.any { method ->
+                    method.name == "getDelegate" &&
+                        method.parameterTypes.isEmpty() &&
+                        method.returnType == "Landroidx/appcompat/app/AppCompatDelegate;"
+                } &&
+                classDef.methods.any { method ->
+                    method.name == "onSupportNavigateUp" &&
+                        method.parameterTypes.isEmpty() &&
+                        method.returnType == "Z"
+                }
+        }.type
+
+        // Re-parent the extension Activity to the actual, obfuscated AppActivity.
+        // Also retarget its constructor and Java super calls to the new superclass.
+        val recentActivityClass = mutableClassDefBy("Lapp/template/extension/RecentFilesActivity;")
+        recentActivityClass.setSuperClass(appActivityType)
+
+        var constructorsUpdated = 0
+        var onCreateCallsUpdated = 0
+        var onDestroyCallsUpdated = 0
+        recentActivityClass.methods.forEach { recentMethod ->
+            val instructions = recentMethod.implementation?.instructions?.toList() ?: return@forEach
+            instructions.forEachIndexed { index, instruction ->
+                val reference = (instruction as? ReferenceInstruction)?.reference as? MethodReference
+                    ?: return@forEachIndexed
+                if (reference.definingClass != "Landroid/app/Activity;") return@forEachIndexed
+
+                when {
+                    instruction.opcode == Opcode.INVOKE_DIRECT &&
+                        reference.name == "<init>" && reference.parameterTypes.isEmpty() -> {
+                        recentMethod.replaceInstruction(
+                            index,
+                            "invoke-direct { p0 }, $appActivityType-><init>()V"
+                        )
+                        constructorsUpdated++
+                    }
+                    instruction.opcode == Opcode.INVOKE_SUPER &&
+                        reference.name == "onCreate" &&
+                        reference.parameterTypes == listOf("Landroid/os/Bundle;") -> {
+                        recentMethod.replaceInstruction(
+                            index,
+                            "invoke-super { p0, p1 }, $appActivityType->onCreate(Landroid/os/Bundle;)V"
+                        )
+                        onCreateCallsUpdated++
+                    }
+                    instruction.opcode == Opcode.INVOKE_SUPER &&
+                        reference.name == "onDestroy" && reference.parameterTypes.isEmpty() -> {
+                        recentMethod.replaceInstruction(
+                            index,
+                            "invoke-super { p0 }, $appActivityType->onDestroy()V"
+                        )
+                        onDestroyCallsUpdated++
+                    }
+                }
+            }
+        }
+
+        if (constructorsUpdated != 1 || onCreateCallsUpdated != 1 || onDestroyCallsUpdated != 1) {
+            throw PatchException(
+                "Could not safely re-parent RecentFilesActivity to AppActivity " +
+                    "(constructors=$constructorsUpdated, onCreate=$onCreateCallsUpdated, onDestroy=$onDestroyCallsUpdated)"
+            )
         }
 
         /*
