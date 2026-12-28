@@ -30,7 +30,11 @@ val recentFilesPatch = patch(
     extendWith("extensions/extension.mpe")
 
     execute {
+        var openFileActivityClassType: String? = null
+
         // Add our app-internal activity to the manifest. The application theme is inherited.
+        // While reading it, resolve Material Files' existing OPEN_FILE activity. Its
+        // superclass is the actual (possibly R8-renamed) AppActivity used by the app.
         document("AndroidManifest.xml").use { manifest ->
             val application = manifest.getElementsByTagName("application").item(0) as? Element
                 ?: throw PatchException("Could not find the application element in AndroidManifest.xml")
@@ -38,9 +42,32 @@ val recentFilesPatch = patch(
             var alreadyAdded = false
             for (index in 0 until existing.length) {
                 val element = existing.item(index) as? Element ?: continue
+
                 if (element.getAttributeNS(ANDROID_NAMESPACE, "name") == RECENT_ACTIVITY) {
                     alreadyAdded = true
-                    break
+                }
+
+                if (openFileActivityClassType == null) {
+                    val actions = element.getElementsByTagName("action")
+                    for (actionIndex in 0 until actions.length) {
+                        val action = actions.item(actionIndex) as? Element ?: continue
+                        if (action.getAttributeNS(ANDROID_NAMESPACE, "name") ==
+                            "me.zhanghai.android.files.intent.action.OPEN_FILE"
+                        ) {
+                            val declaredName = element.getAttributeNS(ANDROID_NAMESPACE, "name")
+                            if (declaredName.isNullOrBlank()) {
+                                throw PatchException("OPEN_FILE activity has no android:name")
+                            }
+                            val qualifiedName = when {
+                                declaredName.startsWith(".") -> "me.zhanghai.android.files$declaredName"
+                                declaredName.contains(".") -> declaredName
+                                else -> "me.zhanghai.android.files.$declaredName"
+                            }
+                            openFileActivityClassType =
+                                "L${qualifiedName.replace('.', '/')};"
+                            break
+                        }
+                    }
                 }
             }
             if (!alreadyAdded) {
@@ -53,24 +80,15 @@ val recentFilesPatch = patch(
         }
 
         /*
-         * Material Files' Application.ActivityLifecycleCallbacks requires every
-         * Activity to inherit from its own AppActivity. That class is renamed by
-         * R8, so identify it by its stable AppCompatActivity superclass and the
-         * two framework override signatures that AppActivity implements.
+         * OpenFileActivity is a manifest-declared app component, so its final
+         * name is authoritative even if R8 adapts it. The upstream source
+         * declares OpenFileActivity : AppActivity; read the superclass from
+         * the actual APK instead of guessing AppActivity's obfuscated type.
          */
-        val appActivityType = classDefBy { classDef ->
-            classDef.superclass == "Landroidx/appcompat/app/AppCompatActivity;" &&
-                classDef.methods.any { method ->
-                    method.name == "getDelegate" &&
-                        method.parameterTypes.isEmpty() &&
-                        method.returnType == "Landroidx/appcompat/app/AppCompatDelegate;"
-                } &&
-                classDef.methods.any { method ->
-                    method.name == "onSupportNavigateUp" &&
-                        method.parameterTypes.isEmpty() &&
-                        method.returnType == "Z"
-                }
-        }.type
+        val openFileActivityType = openFileActivityClassType
+            ?: throw PatchException("Could not locate Material Files' OPEN_FILE activity in AndroidManifest.xml")
+        val appActivityType = classDefBy(openFileActivityType).superclass
+            ?: throw PatchException("Material Files' OPEN_FILE activity has no superclass")
 
         // Re-parent the extension Activity to the actual, obfuscated AppActivity.
         // Also retarget its constructor and Java super calls to the new superclass.
