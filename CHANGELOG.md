@@ -1,3 +1,11 @@
+## [1.0.0-dev.4](https://github.com/Dariokisumo/morphe-patches-template/compare/v1.0.0-dev.3...v1.0.0-dev.4) (2026-12-28)
+
+### 🐛 Bug Fixes
+
+* inject recent item with ArrayList descriptor ([ae35fbc](https://github.com/Dariokisumo/morphe-patches-template/commit/ae35fbca922a4660c3433da40cee3bd40e8bf67b))
+* match R8-optimized Material Files navigation builder ([94cbf61](https://github.com/Dariokisumo/morphe-patches-template/commit/94cbf61cc14773a7f05136e3b5c476a63d7c0f44))
+* preserve navigation builder ArrayList return type ([7e20d0a](https://github.com/Dariokisumo/morphe-patches-template/commit/7e20d0ae06eef3aed20d0ba4c847eba03bfdce60))
+
 ## [1.0.0-dev.3](https://github.com/Dariokisumo/morphe-patches-template/compare/v1.0.0-dev.2...v1.0.0-dev.3) (2026-12-28)
 
 ### 🐛 Bug Fixes
