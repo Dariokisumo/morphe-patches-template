@@ -16,6 +16,20 @@ object Constants {
         )
     )
 
+    val COMPATIBILITY_JUST_KANNADA = Compatibility(
+        name = "Just ಕನ್ನಡ",
+        packageName = "com.sriandroid.justkannada",
+        description = "Kannada keyboard app with Nudi, Inscript, and transliteration layouts.",
+        apkFileType = ApkFileType.APK,
+        appIconColor = 0xD32F2F,
+        signatures = setOf(
+            "0150776f3cb0dba28917abacdc14f9a5b89fcf783ccacf4df33ca60b908affd9",
+        ),
+        targets = listOf(
+            AppTarget(version = "6.1.4078", minSdk = 16),
+        ),
+    )
+
     val COMPATIBILITY_EXAMPLE = Compatibility(
         name = "XYZ app", // App name as it appears in the Android launcher.
         packageName = "com.example.app",
