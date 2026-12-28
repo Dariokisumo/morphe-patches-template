@@ -6,10 +6,6 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 /**
  * Finds the R8-optimized Material Files navigation-list builder.
- *
- * In the 1.7.5 release APK, R8 repackages and renames the Kotlin file facade,
- * and specializes the source-level List return type to ArrayList. Match the
- * builder by its ArrayList mutation pattern instead of source names.
  */
 object NavigationItemsFingerprint : Fingerprint(
     definingClass = "L",
@@ -39,4 +35,15 @@ object NavigationItemsFingerprint : Fingerprint(
             addAllCalls >= 4 && addCalls >= 2
         }
     }
+)
+
+/**
+ * Finds Material Files' existing IntentMenuItem constructor without depending
+ * on its R8-renamed class name.
+ */
+object IntentMenuItemConstructorFingerprint : Fingerprint(
+    definingClass = "L",
+    name = "<init>",
+    returnType = "V",
+    parameters = listOf("I", "I", "Landroid/content/Intent;")
 )
