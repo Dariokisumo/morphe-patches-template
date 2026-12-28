@@ -1,3 +1,9 @@
+## [1.0.0-dev.12](https://github.com/Dariokisumo/morphe-patches-template/compare/v1.0.0-dev.11...v1.0.0-dev.12) (2026-12-28)
+
+### 🐛 Bug Fixes
+
+* resolve ExternalLabel target from mutable method in Hide ads ([a3f5c09](https://github.com/Dariokisumo/morphe-patches-template/commit/a3f5c09022a117bbe3487b3a727cc7bd7e2f0667))
+
 ## [1.0.0-dev.11](https://github.com/Dariokisumo/morphe-patches-template/compare/v1.0.0-dev.10...v1.0.0-dev.11) (2026-12-28)
 
 ### ✨ New Features
