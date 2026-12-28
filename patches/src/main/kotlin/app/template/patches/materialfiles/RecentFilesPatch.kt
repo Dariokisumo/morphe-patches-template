@@ -114,12 +114,15 @@ val recentFilesPatch = patch(
                         )
                         constructorsUpdated++
                     }
-                    instruction.opcode == Opcode.INVOKE_SUPER &&
+                    (instruction.opcode == Opcode.INVOKE_SUPER ||
+                        instruction.opcode == Opcode.INVOKE_SUPER_RANGE) &&
                         reference.name == "onCreate" &&
                         reference.parameterTypes == listOf("Landroid/os/Bundle;") -> {
+                        // The larger UI implementation can require a range invoke
+                        // because p0/p1 map to high physical registers.
                         recentMethod.replaceInstruction(
                             index,
-                            "invoke-super { p0, p1 }, $appActivityType->onCreate(Landroid/os/Bundle;)V"
+                            "invoke-super/range { p0 .. p1 }, $appActivityType->onCreate(Landroid/os/Bundle;)V"
                         )
                         onCreateCallsUpdated++
                     }
