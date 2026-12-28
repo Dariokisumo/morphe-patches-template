@@ -23,7 +23,7 @@ private const val RECENT_TITLE_MARKER = 0x7f7f0001
 @Suppress("unused")
 val recentFilesPatch = patch(
     name = "Recent files",
-    description = "Adds a Recent entry at the top of the Material Files navigation drawer. It opens a unified list of recently modified files from shared storage.",
+    description = "Adds a Recent entry after Add storage in the Material Files navigation drawer. It opens a unified list of recently modified files from shared storage.",
     default = true
 ) {
     compatibleWith(COMPATIBILITY_MATERIAL_FILES)
