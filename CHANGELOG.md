@@ -1,3 +1,9 @@
+## [1.0.0-dev.6](https://github.com/Dariokisumo/morphe-patches-template/compare/v1.0.0-dev.5...v1.0.0-dev.6) (2026-12-28)
+
+### 🐛 Bug Fixes
+
+* place Recent after Add storage divider ([0fa0ce9](https://github.com/Dariokisumo/morphe-patches-template/commit/0fa0ce9b9f8d8dd01516005fa4335f62d9c2d024))
+
 ## [1.0.0-dev.5](https://github.com/Dariokisumo/morphe-patches-template/compare/v1.0.0-dev.4...v1.0.0-dev.5) (2026-12-28)
 
 ### 🐛 Bug Fixes
