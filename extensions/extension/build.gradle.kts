@@ -1,7 +1,3 @@
-dependencies {
-    compileOnly(project(":extensions:extension:stub"))
-}
-
 extension {
     name = "extensions/extension.mpe"
 }
