@@ -27,10 +27,23 @@ public final class RecentFilesPatch {
             return original;
         }
 
-        ArrayList result = new ArrayList(original.size() + 2);
-        result.add(recentItem);
-        result.add(null); // Keep Recent visually separated at the very top.
-        result.addAll(original);
+        // Material Files builds this order:
+        // storage roots -> Add storage -> null divider -> standard directories.
+        // Put Recent immediately after that first divider, before DCIM.
+        int dividerIndex = original.indexOf(null);
+        if (dividerIndex < 0) {
+            // No standard-directory divider exists; don't disturb the menu.
+            return original;
+        }
+
+        ArrayList result = new ArrayList(original.size() + 1);
+        for (int i = 0; i < original.size(); i++) {
+            Object item = original.get(i);
+            result.add(item);
+            if (i == dividerIndex) {
+                result.add(recentItem);
+            }
+        }
         return result;
     }
 
