@@ -47,7 +47,7 @@ val recentFilesPatch = patch(
 
         // The getter builds the drawer list. Wrap its returned list with our item and a divider.
         val method = NavigationItemsFingerprint.method
-        val instructions = method.implementation?.instructions
+        val instructions = method.implementation?.instructions?.toList()
             ?: throw PatchException("NavigationItems getter has no implementation")
         val returnIndices = instructions.indices.filter { instructions[it].opcode == Opcode.RETURN_OBJECT }
         if (returnIndices.size != 1) {
