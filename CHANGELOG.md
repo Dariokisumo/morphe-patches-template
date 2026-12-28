@@ -1,3 +1,9 @@
+## [1.0.0-dev.10](https://github.com/Dariokisumo/morphe-patches-template/compare/v1.0.0-dev.9...v1.0.0-dev.10) (2026-12-28)
+
+### 🐛 Bug Fixes
+
+* match range invoke for Recent activity onCreate ([5f47e22](https://github.com/Dariokisumo/morphe-patches-template/commit/5f47e2209db37275c8457bc9fd3029a90c1a185a))
+
 ## [1.0.0-dev.9](https://github.com/Dariokisumo/morphe-patches-template/compare/v1.0.0-dev.8...v1.0.0-dev.9) (2026-12-28)
 
 ### 🐛 Bug Fixes
