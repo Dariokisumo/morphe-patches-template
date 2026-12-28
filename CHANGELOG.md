@@ -1,3 +1,10 @@
+## [1.0.0-dev.2](https://github.com/Dariokisumo/morphe-patches-template/compare/v1.0.0-dev.1...v1.0.0-dev.2) (2026-12-28)
+
+### 🐛 Bug Fixes
+
+* correct fingerprint lambda compilation ([46aa609](https://github.com/Dariokisumo/morphe-patches-template/commit/46aa609cc632af023677811752826b6acd4df235))
+* match minified Material Files navigation getter structurally ([ac838ca](https://github.com/Dariokisumo/morphe-patches-template/commit/ac838cac798ff526e4ae3f6393512ef891ef226e))
+
 ## 1.0.0-dev.1 (2026-12-28)
 
 ### ✨ New Features
