@@ -6,6 +6,7 @@ import app.morphe.patcher.Fingerprint
 object NavigationItemsFingerprint : Fingerprint(
     definingClass = "Lme/zhanghai/android/files/navigation/NavigationItemsKt;",
     name = "getNavigationItems",
+    isStatic = true,
     returnType = "Ljava/util/List;",
     parameters = emptyList()
 )
