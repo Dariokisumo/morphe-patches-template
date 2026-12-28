@@ -1,3 +1,9 @@
+## [1.0.0-dev.8](https://github.com/Dariokisumo/morphe-patches-template/compare/v1.0.0-dev.7...v1.0.0-dev.8) (2026-12-28)
+
+### 🐛 Bug Fixes
+
+* resolve AppActivity from declared OpenFileActivity ([d6ca9b1](https://github.com/Dariokisumo/morphe-patches-template/commit/d6ca9b1df348cab1926bcdf9698c9fc398009f9f))
+
 ## [1.0.0-dev.7](https://github.com/Dariokisumo/morphe-patches-template/compare/v1.0.0-dev.6...v1.0.0-dev.7) (2026-12-28)
 
 ### 🐛 Bug Fixes
