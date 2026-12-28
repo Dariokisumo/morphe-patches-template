@@ -13,7 +13,6 @@ plugins {
 group = "dev.dariokisumo.androidpatches"
 
 patches {
-    // TODO: Update this section with your project details.
     about {
         name = "Dariokisumo Android Patches"
         description = "Custom Android app patches maintained by Dariokisumo"
