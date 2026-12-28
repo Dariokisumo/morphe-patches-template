@@ -1,3 +1,9 @@
+## [1.0.0-dev.9](https://github.com/Dariokisumo/morphe-patches-template/compare/v1.0.0-dev.8...v1.0.0-dev.9) (2026-12-28)
+
+### 🐛 Bug Fixes
+
+* tint Recent toolbar actions with the app theme ([3486b5e](https://github.com/Dariokisumo/morphe-patches-template/commit/3486b5e44b7eda64b9b141fd7e4218ed10ab7d5e))
+
 ## [1.0.0-dev.8](https://github.com/Dariokisumo/morphe-patches-template/compare/v1.0.0-dev.7...v1.0.0-dev.8) (2026-12-28)
 
 ### 🐛 Bug Fixes
