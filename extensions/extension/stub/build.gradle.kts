@@ -1,10 +1,12 @@
+import com.android.build.api.dsl.LibraryExtension
+
 plugins {
     alias(libs.plugins.android.library)
 }
 
-android {
+configure<LibraryExtension> {
     namespace = "app.template.extension.stub"
-    compileSdk = 35
+    compileSdk = 37
 
     defaultConfig {
         minSdk = 21
