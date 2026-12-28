@@ -1,3 +1,9 @@
+## [1.0.0-dev.7](https://github.com/Dariokisumo/morphe-patches-template/compare/v1.0.0-dev.6...v1.0.0-dev.7) (2026-12-28)
+
+### 🐛 Bug Fixes
+
+* align Recent patch description with drawer placement ([06a4fa6](https://github.com/Dariokisumo/morphe-patches-template/commit/06a4fa6c3d0fc5850fc15d8a4efe97390edf32f2))
+
 ## [1.0.0-dev.6](https://github.com/Dariokisumo/morphe-patches-template/compare/v1.0.0-dev.5...v1.0.0-dev.6) (2026-12-28)
 
 ### 🐛 Bug Fixes

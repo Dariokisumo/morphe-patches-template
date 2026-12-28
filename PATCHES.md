@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.0.0-dev.6** (`dev`) · **1 patch** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.0.0-dev.7** (`dev`) · **1 patch** across **1 app** · back to [README](README.md)
 
 ---
 
@@ -10,6 +10,6 @@
 
 | Patch | Details |
 |---|---|
-| **Recent files** | Adds a Recent entry at the top of the Material Files navigation drawer. It opens a unified list of recently modified files from shared storage. |
+| **Recent files** | Adds a Recent entry after Add storage in the Material Files navigation drawer. It opens a unified list of recently modified files from shared storage. |
 
 ---
