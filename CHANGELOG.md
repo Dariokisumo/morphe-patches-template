@@ -1,3 +1,12 @@
+## [1.0.0-dev.5](https://github.com/Dariokisumo/morphe-patches-template/compare/v1.0.0-dev.4...v1.0.0-dev.5) (2026-12-28)
+
+### 🐛 Bug Fixes
+
+* fingerprint Material Files intent navigation item ([e7c90b2](https://github.com/Dariokisumo/morphe-patches-template/commit/e7c90b2024baf74fd488a2beb10f998c3f65b3ee))
+* instantiate native Material Files menu item reflectively ([a4f4593](https://github.com/Dariokisumo/morphe-patches-template/commit/a4f459306abb32e8b02dfecff9d3410efe4e7699))
+* remove unsafe NavigationItem subclass ([f342cef](https://github.com/Dariokisumo/morphe-patches-template/commit/f342cef0d847e03d4a0430511dd22f2667e4fac1))
+* reuse Material Files intent item instead of subclassing R8 type ([ce4035e](https://github.com/Dariokisumo/morphe-patches-template/commit/ce4035ef786bb3b0e47d3a7206a6b9f35386658d))
+
 ## [1.0.0-dev.4](https://github.com/Dariokisumo/morphe-patches-template/compare/v1.0.0-dev.3...v1.0.0-dev.4) (2026-12-28)
 
 ### 🐛 Bug Fixes
