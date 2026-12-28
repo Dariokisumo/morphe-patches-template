@@ -10,7 +10,7 @@ object Constants {
         name = "Material Files",
         packageName = "me.zhanghai.android.files",
         apkFileType = ApkFileType.APK,
-        appIconColor = 0xFF1A73E8,
+        appIconColor = 0xFF1A73E8.toInt(),
         targets = listOf(
             AppTarget(version = "1.7.5")
         )
