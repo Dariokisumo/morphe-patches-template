@@ -8,9 +8,7 @@ import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 
 /**
  * Finds Material Files' top-level navigationItems getter in minified release APKs.
- *
- * R8 may rename the generated NavigationItemsKt file-facade class and its getter,
- * so identify it by its stable package and list-building bytecode instead.
+ * R8 may rename the generated file-facade class, so match its list-building bytecode.
  */
 object NavigationItemsFingerprint : Fingerprint(
     definingClass = "Lme/zhanghai/android/files/navigation/",
@@ -18,30 +16,34 @@ object NavigationItemsFingerprint : Fingerprint(
     returnType = "Ljava/util/List;",
     parameters = emptyList(),
     custom = { method, _ ->
-        val instructions = method.implementation?.instructions ?: return@Fingerprint false
-        var createsArrayList = false
-        var addAllCalls = 0
-        var addCalls = 0
+        val instructions = method.implementation?.instructions
+        if (instructions == null) {
+            false
+        } else {
+            var createsArrayList = false
+            var addAllCalls = 0
+            var addCalls = 0
 
-        for (instruction in instructions) {
-            if (instruction.opcode == Opcode.NEW_INSTANCE) {
-                val type = (instruction as? ReferenceInstruction)?.reference as? TypeReference
-                if (type?.type == "Ljava/util/ArrayList;") {
-                    createsArrayList = true
+            for (instruction in instructions) {
+                if (instruction.opcode == Opcode.NEW_INSTANCE) {
+                    val type = (instruction as? ReferenceInstruction)?.reference as? TypeReference
+                    if (type?.type == "Ljava/util/ArrayList;") {
+                        createsArrayList = true
+                    }
+                }
+
+                val reference = (instruction as? ReferenceInstruction)?.reference as? MethodReference
+                if (reference != null) {
+                    when {
+                        reference.name == "addAll" &&
+                            reference.parameterTypes.singleOrNull() == "Ljava/util/Collection;" -> addAllCalls++
+                        reference.name == "add" &&
+                            reference.parameterTypes.singleOrNull() == "Ljava/lang/Object;" -> addCalls++
+                    }
                 }
             }
 
-            val reference = (instruction as? ReferenceInstruction)?.reference as? MethodReference
-                ?: continue
-            when {
-                reference.name == "addAll" &&
-                    reference.parameterTypes.singleOrNull() == "Ljava/util/Collection;" -> addAllCalls++
-                reference.name == "add" &&
-                    reference.parameterTypes.singleOrNull() == "Ljava/lang/Object;" -> addCalls++
-            }
+            createsArrayList && addAllCalls >= 4 && addCalls >= 2
         }
-
-        // navigationItems combines multiple section lists and inserts divider/add-storage rows.
-        createsArrayList && addAllCalls >= 4 && addCalls >= 2
     }
 )
