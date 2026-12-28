@@ -37,7 +37,6 @@ import java.util.concurrent.Executors;
 public final class RecentFilesActivity extends Activity {
     private static final int MAX_FILES = 500;
     private static final int MAX_ROWS_TO_SCAN = 10000;
-    private static final String FILE_PROVIDER_SUFFIX = ".file_provider";
 
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private RecentAdapter adapter;
@@ -214,19 +213,21 @@ public final class RecentFilesActivity extends Activity {
     private void openEntry(FileEntry entry) {
         try {
             File file = new File(entry.path);
-            String encodedFileUri = Uri.encode(Uri.fromFile(file).toString());
-            Uri contentUri = new Uri.Builder()
-                .scheme("content")
-                .authority(getPackageName() + FILE_PROVIDER_SUFFIX)
-                .encodedPath("/" + encodedFileUri)
-                .build();
-            Intent intent = new Intent(Intent.ACTION_VIEW);
-            intent.setDataAndType(contentUri,
-                TextUtils.isEmpty(entry.mimeType) ? guessMimeType(entry.path) : entry.mimeType);
-            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            String mimeType = TextUtils.isEmpty(entry.mimeType)
+                ? guessMimeType(entry.path) : entry.mimeType;
+
+            // Match Material Files' OpenFileActivity contract:
+            // Intent.extraPath is stored as the URI string under "<applicationId>.extra.PATH_URI".
+            Intent intent = new Intent("me.zhanghai.android.files.intent.action.OPEN_FILE");
+            intent.setPackage(getPackageName());
+            intent.setType(mimeType);
+            intent.putExtra(
+                getPackageName() + ".extra.PATH_URI",
+                Uri.fromFile(file).toString()
+            );
             startActivity(intent);
         } catch (ActivityNotFoundException exception) {
-            Toast.makeText(this, "No app can open this file.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Material Files could not open this file.", Toast.LENGTH_SHORT).show();
         } catch (Exception exception) {
             Toast.makeText(this, "Could not open this file.", Toast.LENGTH_SHORT).show();
         }
