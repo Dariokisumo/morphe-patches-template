@@ -148,7 +148,10 @@ public final class RecentFilesActivity extends Activity {
 
             Menu menu = (Menu) toolbarClass.getMethod("getMenu").invoke(toolbar);
             MenuItem refreshItem = menu.add(Menu.NONE, 1, Menu.NONE, "Refresh");
-            refreshItem.setIcon(android.R.drawable.ic_popup_sync);
+            Drawable refreshIcon = getResources().getDrawable(android.R.drawable.ic_popup_sync).mutate();
+            refreshIcon.setTint(resolveThemeColor("colorControlNormal",
+                android.R.attr.textColorPrimary, Color.WHITE));
+            refreshItem.setIcon(refreshIcon);
             refreshItem.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
 
             Class<?> listenerClass = Class.forName(
