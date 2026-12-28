@@ -5,13 +5,16 @@ import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 /**
- * Finds Material Files' top-level navigationItems getter in minified release APKs.
- * R8 may rename the generated file-facade class, so match its list-building bytecode.
+ * Finds the R8-optimized Material Files navigation-list builder.
+ *
+ * In the 1.7.5 release APK, R8 repackages and renames the Kotlin file facade,
+ * and specializes the source-level List return type to ArrayList. Match the
+ * builder by its ArrayList mutation pattern instead of source names.
  */
 object NavigationItemsFingerprint : Fingerprint(
-    definingClass = "Lme/zhanghai/android/files/navigation/",
+    definingClass = "L",
     isStatic = true,
-    returnType = "Ljava/util/List;",
+    returnType = "Ljava/util/ArrayList;",
     parameters = emptyList(),
     custom = { method, _ ->
         val instructions = method.implementation?.instructions
@@ -23,7 +26,7 @@ object NavigationItemsFingerprint : Fingerprint(
 
             for (instruction in instructions) {
                 val reference = (instruction as? ReferenceInstruction)?.reference as? MethodReference
-                if (reference != null) {
+                if (reference?.definingClass == "Ljava/util/ArrayList;") {
                     when {
                         reference.name == "addAll" &&
                             reference.parameterTypes.singleOrNull() == "Ljava/util/Collection;" -> addAllCalls++
