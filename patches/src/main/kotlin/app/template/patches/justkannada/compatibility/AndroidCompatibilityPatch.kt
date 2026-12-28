@@ -6,6 +6,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.template.patches.shared.Constants.COMPATIBILITY_JUST_KANNADA
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
@@ -28,16 +29,24 @@ private fun Instruction.invokeRegisters(): List<Int> = when (this) {
     else -> error("Expected invoke instruction with registers, got $opcode")
 }
 
+private fun MutableMethod.formatRegister(reg: Int): String {
+    val totalRegs = implementation!!.registerCount
+    val isStatic = AccessFlags.STATIC.isSet(accessFlags)
+    val paramRegs = parameterTypes.sumOf { if (it == "J" || it == "D") 2 else 1 } + if (isStatic) 0 else 1
+    val firstParamReg = totalRegs - paramRegs
+    return if (reg >= firstParamReg) "p${reg - firstParamReg}" else "v$reg"
+}
+
 private fun MutableMethod.patchPendingIntentCall(index: Int, methodName: String) {
     val insn = implementation!!.instructions.elementAt(index)
-    val regs = insn.invokeRegisters()
+    val regs = insn.invokeRegisters().map(::formatRegister)
     removeInstruction(index)
     addInstructions(
         index,
         """
-            invoke-static { v${regs[3]} }, $COMPAT_EXT->addImmutableFlag(I)I
+            invoke-static { ${regs[3]} }, $COMPAT_EXT->addImmutableFlag(I)I
             move-result t0
-            invoke-static { v${regs[0]}, v${regs[1]}, v${regs[2]}, t0 }, Landroid/app/PendingIntent;->$methodName(Landroid/content/Context;ILandroid/content/Intent;I)Landroid/app/PendingIntent;
+            invoke-static { ${regs[0]}, ${regs[1]}, ${regs[2]}, t0 }, Landroid/app/PendingIntent;->$methodName(Landroid/content/Context;ILandroid/content/Intent;I)Landroid/app/PendingIntent;
         """.trimIndent(),
     )
 }
@@ -65,13 +74,13 @@ private fun MutableMethod.patchRegisterReceiverCalls(
             defaultExported
         }
         val exportedConst = if (exported) "0x1" else "0x0"
-        val regs = instructions[idx].invokeRegisters()
+        val regs = implementation!!.instructions.elementAt(idx).invokeRegisters().map(::formatRegister)
         removeInstruction(idx)
         addInstructions(
             idx,
             """
                 const/4 t0, $exportedConst
-                invoke-static { v${regs[0]}, v${regs[1]}, v${regs[2]}, t0 }, $COMPAT_EXT->registerReceiverCompat(Landroid/content/Context;Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;Z)Landroid/content/Intent;
+                invoke-static { ${regs[0]}, ${regs[1]}, ${regs[2]}, t0 }, $COMPAT_EXT->registerReceiverCompat(Landroid/content/Context;Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;Z)Landroid/content/Intent;
             """.trimIndent(),
         )
     }
@@ -135,10 +144,12 @@ val androidCompatibilityPatch = patch(
         // 3. Guard EventHandler.onReceive startService() against Android 8-16 background IllegalStateException.
         EventHandlerOnReceiveFingerprint.let { match ->
             val idx = match.instructionMatches[0].index
-            val regs = match.instructionMatches[0].instruction.invokeRegisters()
+            val regs = match.method.implementation!!.instructions.elementAt(idx)
+                .invokeRegisters()
+                .map { match.method.formatRegister(it) }
             match.method.replaceInstruction(
                 idx,
-                "invoke-static { v${regs[0]}, v${regs[1]} }, $COMPAT_EXT->safeStartService(Landroid/content/Context;Landroid/content/Intent;)Landroid/content/ComponentName;",
+                "invoke-static { ${regs[0]}, ${regs[1]} }, $COMPAT_EXT->safeStartService(Landroid/content/Context;Landroid/content/Intent;)Landroid/content/ComponentName;",
             )
         }
     }
