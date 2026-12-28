@@ -1,3 +1,9 @@
+## [1.0.0-dev.3](https://github.com/Dariokisumo/morphe-patches-template/compare/v1.0.0-dev.2...v1.0.0-dev.3) (2026-12-28)
+
+### 🐛 Bug Fixes
+
+* relax Material Files navigation fingerprint ([1cf6061](https://github.com/Dariokisumo/morphe-patches-template/commit/1cf6061946b02976250c2e5a08e0ea06870ffe14))
+
 ## [1.0.0-dev.2](https://github.com/Dariokisumo/morphe-patches-template/compare/v1.0.0-dev.1...v1.0.0-dev.2) (2026-12-28)
 
 ### 🐛 Bug Fixes
